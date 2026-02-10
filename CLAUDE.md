@@ -6,14 +6,21 @@ A Content Machine orquestra o fluxo de criação de conteúdo do GLA (Growth Lea
 
 ## Regra Crítica: Gestão de Contexto
 
-**NUNCA carregar múltiplas skills ao mesmo tempo.** Os arquivos de skills + references somam ~600 KB (73.000 linhas). Carregar tudo estoura o contexto.
+Os arquivos de skills + references somam ~600 KB (73.000 linhas). Carregar tudo estoura o contexto. A regra é: **carregar o mínimo necessário para a tarefa atual.**
+
+**O que CABE no contexto (pode carregar junto):**
+- Múltiplos SKILL.md do mesmo pipeline (ex: hooks + storytelling + roteiros + reels = ~33 KB). Isso é necessário e esperado na produção de conteúdo.
+- 1 SKILL.md + 1 reference específico da mesma skill (ex: reels/SKILL.md + reels/references/reels-conhecimento-completo.md)
+
+**O que NÃO CABE (nunca fazer):**
+- Carregar references/ de múltiplas skills ao mesmo tempo (ex: references de hooks + references de storytelling + references de reels = ~200 KB)
+- Carregar as 3 criadoras de temas + conteúdo base + estratégia de uma vez
+- Carregar todos os references/ de uma skill de uma vez (se a skill tiver múltiplos)
 
 **Protocolo:**
-1. Carregar apenas 1 SKILL.md por vez
-2. Carregar references/ da skill SOMENTE se precisar de detalhes específicos (exemplos, técnicas avançadas)
-3. Ao trocar de skill, o contexto da anterior já foi processado — não recarregar
-4. Para gerar temas: executar cada criadora de temas em sequência (não em paralelo)
-5. Para produzir conteúdo: executar cada formato um de cada vez
+1. Para **gerar temas**: executar cada criadora de temas em sequência (uma por vez), pois cada uma + conteúdo base + estratégia já ocupa bastante contexto
+2. Para **produzir conteúdo**: carregar todas as SKILL.md do pipeline do formato junto (fundamentais + formato). Consultar references/ só sob demanda, um de cada vez
+3. Nunca carregar references/ "por precaução" — só quando precisar de exemplos específicos ou o output estiver abaixo do threshold
 
 ## Estrutura do Projeto
 
@@ -223,28 +230,29 @@ LINKEDIN:  hooks → storytelling → [linkedin/SKILL.md]
 
 ### Como funciona na prática
 
-1. **Carregar skill fundamental** (ex: hooks/SKILL.md)
-2. **Gerar output intermediário** com o contexto do tema (hooks gerados, narrativa, roteiro)
-3. **Incorporar output ao briefing enriquecido**
-4. **Carregar skill de formato** (ex: reels/SKILL.md)
-5. **Gerar conteúdo final** usando o briefing enriquecido
+1. **Carregar todas as SKILL.md do pipeline** do formato (ex: para Reels → hooks + storytelling + roteiros + reels, ~33 KB total — cabe no contexto)
+2. **Montar o contexto completo:**
+   - Briefing do tema (do arquivo em `temas/`)
+   - Resumo do conteúdo base (`base/{ID}/_resumo.md`)
+   - Estratégia de conteúdo (`docs/estrategia-conteudo.md`)
+3. **Gerar o conteúdo final** de uma vez, com todas as skills informando o processo
 
-**Contexto que SEMPRE acompanha a skill de formato:**
+**Tamanho dos pipelines (só SKILL.md, sem references):**
 ```
-1. Briefing completo do tema (do arquivo em temas/)
-2. Resumo do conteúdo base (~500 palavras)
-3. Estratégia de conteúdo (docs/estrategia-conteudo.md)
-4. Outputs das skills fundamentais (hooks gerados, narrativa, roteiro)
+REELS:     hooks(9KB) + storytelling(8KB) + roteiros(7KB) + reels(9KB)       = ~33 KB ✅
+CARROSSEL: hooks(9KB) + roteiros(7KB) + carrossel(9KB)                       = ~25 KB ✅
+YOUTUBE:   storytelling(8KB) + roteiros(7KB) + youtube(18KB)                 = ~33 KB ✅
+LINKEDIN:  hooks(9KB) + storytelling(8KB) + linkedin(12KB)                   = ~29 KB ✅
 ```
 
 ### Quando carregar references/
 
-Os arquivos em `references/` de cada skill são **opcionais** e devem ser carregados SOMENTE quando:
-- A skill pede explicitamente (ex: "consultar references/banco-conexoes.md")
-- Precisa de exemplos específicos para calibrar qualidade
-- O output está abaixo do threshold e precisa de refinamento
+Os arquivos em `references/` são **opcionais** e carregados sob demanda:
+- Quando precisa de exemplos específicos para calibrar qualidade
+- Quando o output está abaixo do threshold e precisa de refinamento
+- Quando a skill pede explicitamente (ex: "consultar references/banco-conexoes.md")
 
-**Nunca carregar todos os references/ de uma skill de uma vez.** Escolher o mais relevante.
+**Regra:** Carregar no máximo 1 reference por vez (~25-50 KB cada). Nunca carregar references de múltiplas skills simultaneamente.
 
 ---
 
@@ -317,7 +325,7 @@ Todo arquivo de tema em `temas/` deve seguir este formato:
 
 1. **Sempre ler `docs/estrategia-conteudo.md` antes de gerar qualquer conteúdo** — é o documento mais importante do projeto
 2. **Nunca gerar conteúdo sem um briefing** — todo conteúdo nasce de um tema com briefing
-3. **Nunca carregar múltiplas skills ao mesmo tempo** — processar uma por vez
+3. **Gestão de contexto** — carregar SKILL.md do pipeline junto, mas references/ sob demanda (ver "Regra Crítica" acima)
 4. **Manter sincronia** — toda alteração local deve refletir no Notion e vice-versa
 5. **Qualidade > Quantidade** — menos temas excelentes > muitos mediocres
 6. **Respeitar o tom de voz** — ler `docs/tom-de-voz.md` se disponível
