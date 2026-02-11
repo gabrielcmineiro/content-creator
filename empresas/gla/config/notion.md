@@ -1,4 +1,4 @@
-# Configuração Notion - Content Machine
+# Configuração Notion - GLA
 
 ## Database Principal
 - **Nome:** Content Machine
@@ -64,7 +64,7 @@ Backlog → Selecionado → Produção → Revisão → Publicado
 
 ## Sincronia Notion <-> Arquivos Locais
 
-A sincronia é feita via comando manual ("sincroniza").
+A sincronia é feita via comando manual ("sincroniza gla").
 
 ### Regras:
 1. Cada card no Notion tem um **ID Local** que mapeia para o arquivo na pasta correspondente
