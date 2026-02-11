@@ -11,3 +11,12 @@ Thumbs.db
 *~
 .vscode/
 .idea/
+
+# Temp files
+temp_*
+notion_card_*.json
+final_cards_for_notion.json
+
+# Scripts temporários de upload
+create_notion_cards.sh
+upload_to_notion.sh
